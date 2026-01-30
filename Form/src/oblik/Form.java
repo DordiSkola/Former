@@ -1,0 +1,40 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package oblik;
+
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Point;
+
+
+public abstract class Form {
+    protected int xPos;
+    protected int yPos;
+    private boolean running, positivRiktning;
+    private Color color;
+    
+    public Form(int x, int y){
+        xPos = x;
+        yPos = y;
+    }
+    public int getXpos(){
+    return xPos;
+    }
+    public int getYpos(){
+        return yPos;
+    }
+    public Point getPos(){
+        return new Point (xPos, yPos);
+    }
+    public void setRunning(boolean run){
+        this.running = run;
+    }
+    public void move(int x, int y){
+        
+    }
+    public abstract String WhatAmI();
+    public abstract double getArea();
+    public abstract void draw(Graphics g);
+}
