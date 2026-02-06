@@ -12,11 +12,14 @@ import java.util.ArrayList;
  *
  * @author dorla01
  */
-public class FormerJPanel extends javax.swing.JPanel {
+public class FormerJPanel extends javax.swing.JPanel implements Runnable {
+    private volatile Thread trad;
+    
     private String val = "";
     ArrayList<Form> former = new ArrayList<>();
     
     FileManager fmgr = new FileManager();
+    private boolean running;
     /**
      * Creates new form FormerJPanel
      */
@@ -43,6 +46,7 @@ public class FormerJPanel extends javax.swing.JPanel {
         btnStart = new javax.swing.JButton();
         Sparabtn = new javax.swing.JButton();
         Hämtabtn = new javax.swing.JButton();
+        jToggleButton1 = new javax.swing.JToggleButton();
 
         addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -103,21 +107,25 @@ public class FormerJPanel extends javax.swing.JPanel {
             }
         });
 
+        jToggleButton1.setText("jToggleButton1");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
+                .addComponent(rBtnRektangel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(251, 251, 251)
+                        .addGap(21, 21, 21)
+                        .addComponent(jToggleButton1)
+                        .addGap(31, 31, 31)
                         .addComponent(Sparabtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(Hämtabtn))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(rBtnRektangel)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(rBtnTriangel)
                         .addGap(18, 18, 18)
                         .addComponent(rBtnCirkel)
@@ -137,10 +145,15 @@ public class FormerJPanel extends javax.swing.JPanel {
                     .addComponent(rBtnRektangel)
                     .addComponent(rBtnTriangel)
                     .addComponent(rBtnCirkel))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Sparabtn)
-                    .addComponent(Hämtabtn))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Sparabtn)
+                            .addComponent(Hämtabtn)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(8, 8, 8)
+                        .addComponent(jToggleButton1)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -170,6 +183,7 @@ public class FormerJPanel extends javax.swing.JPanel {
 
     private void btnStartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStartActionPerformed
         val = "start";
+        start();
         repaint();
     }//GEN-LAST:event_btnStartActionPerformed
 
@@ -252,8 +266,44 @@ public class FormerJPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnStart;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JRadioButton rBtnCirkel;
     private javax.swing.JRadioButton rBtnRektangel;
     private javax.swing.JRadioButton rBtnTriangel;
     // End of variables declaration//GEN-END:variables
+
+    /**
+     *
+     */
+    
+
+    private void start() {
+        if (trad == null) {
+            trad = new Thread(this);
+            trad.start();
+            this.running = true;
+        }
+    }
+     private void stop() {
+        if (trad != null) {
+            this.running = false;
+            trad = null;
+        }
+    }
+     @Override
+     public void run() {
+        Thread thisThread = Thread.currentThread();
+        while (trad == thisThread) {
+            try {
+                System.out.println("run");
+                Thread.sleep(30);
+            } catch (InterruptedException e) {
+            }
+            repaint();
+        }
+    }
+
+
+
 }
+
