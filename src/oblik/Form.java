@@ -13,7 +13,7 @@ import java.io.Serializable;
 public abstract class Form implements Serializable {
     protected int xPos;
     protected int yPos;
-    private boolean running, positivRiktning;
+    protected boolean running, positivRiktning;
     protected Color color;
     
     public Form(int x, int y){
@@ -36,13 +36,13 @@ public abstract class Form implements Serializable {
     public void move(int x, int y){
        if(Höger){
            xPos+=5;
-           if(xPos >=500){
+           if(xPos >=620){
                Höger = false;
            }
        }
        else{
            xPos-=5;
-           if(xPos <= 100){
+           if(xPos <= 20){
                xPos+=5;
                Höger = true;
            }

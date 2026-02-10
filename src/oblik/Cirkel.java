@@ -30,6 +30,7 @@ public class Cirkel extends Form{
 
     @Override
     public void draw(Graphics g) {
+        if(running)
         move(0,0);
         g.setColor(Color.GREEN);
         g.setColor(color);

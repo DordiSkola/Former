@@ -43,7 +43,6 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
         rBtnTriangel = new javax.swing.JRadioButton();
         rBtnCirkel = new javax.swing.JRadioButton();
         btnRensa = new javax.swing.JButton();
-        btnStart = new javax.swing.JButton();
         Sparabtn = new javax.swing.JButton();
         Hämtabtn = new javax.swing.JButton();
         StSltbtn = new javax.swing.JToggleButton();
@@ -86,13 +85,6 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
             }
         });
 
-        btnStart.setText("Start");
-        btnStart.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnStartActionPerformed(evt);
-            }
-        });
-
         Sparabtn.setText("Spara");
         Sparabtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -123,23 +115,19 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
                 .addComponent(rBtnRektangel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(106, 106, 106)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(Sparabtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(Hämtabtn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(StSltbtn))
+                        .addComponent(Hämtabtn))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(rBtnTriangel)
                         .addGap(18, 18, 18)
                         .addComponent(rBtnCirkel)
-                        .addGap(28, 28, 28)
-                        .addComponent(btnStart)
+                        .addGap(18, 18, 18)
+                        .addComponent(StSltbtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnRensa)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnRensa)))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -147,15 +135,14 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRensa)
-                    .addComponent(btnStart)
                     .addComponent(rBtnRektangel)
                     .addComponent(rBtnTriangel)
-                    .addComponent(rBtnCirkel))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Sparabtn)
-                    .addComponent(Hämtabtn)
+                    .addComponent(rBtnCirkel)
                     .addComponent(StSltbtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Hämtabtn)
+                    .addComponent(Sparabtn))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -171,7 +158,7 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 224, Short.MAX_VALUE))
+                .addGap(0, 230, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -182,11 +169,6 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
     private void rBtnTriangelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rBtnTriangelActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_rBtnTriangelActionPerformed
-
-    private void btnStartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStartActionPerformed
-        val = "start";
-       
-    }//GEN-LAST:event_btnStartActionPerformed
 
     private void btnRensaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRensaActionPerformed
         former.clear();
@@ -201,12 +183,15 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
         if(this.rBtnRektangel.isSelected()){
             int b = (int) (Math.random() * 50) + 20;
             int h = (int) (Math.random() * 50) + 20;
-        former.add(new Rektangel(x,y,b,h));
+        Rektangel r = new Rektangel(x,y,b,h);
+        r.setRunning(running);
+        former.add(r);
         repaint();
         }
         if(this.rBtnCirkel.isSelected()){
             int storlek = (int)((Math.random()*60)+10);
         Cirkel c = new Cirkel(x,y,storlek);
+        c.setRunning(running);
         former.add(c);
         repaint();
         }
@@ -214,6 +199,7 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
             int b = (int)(Math.random()*50)+15;
             int h = (int)(Math.random()*50)+15;
         Triangel t = new Triangel(x,y,b,h);
+        t.setRunning(running);
         former.add(t);
         repaint();
         }
@@ -235,14 +221,23 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
     }//GEN-LAST:event_HämtabtnActionPerformed
 
     private void StSltbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StSltbtnActionPerformed
-        start();
+        if(this.StSltbtn.getText().equals("Start")){
+            this.StSltbtn.setText("Stop");
+            start();
+        }
+        else{
+            this.StSltbtn.setText("Start");
+            stop();
+        }
+        for(int i = 0; i < former.size(); i++){
+           former.get(i).setRunning(running);
+        }
         repaint();
     }//GEN-LAST:event_StSltbtnActionPerformed
 
     @Override
     protected void paintComponent(Graphics g){
        super.paintComponent(g);
-       
        for(int i = 0; i < former.size(); i++){
            former.get(i).draw(g);
    /*   switch (f){
@@ -264,13 +259,13 @@ public class FormerJPanel extends javax.swing.JPanel implements Runnable {
       // }
     }
     }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Hämtabtn;
     private javax.swing.JButton Sparabtn;
     private javax.swing.JToggleButton StSltbtn;
     private javax.swing.JButton btnRensa;
-    private javax.swing.JButton btnStart;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JRadioButton rBtnCirkel;

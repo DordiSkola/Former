@@ -33,6 +33,7 @@ public class Rektangel extends Form {
 
     @Override
     public void draw(Graphics g) {
+        if(running)
         move(0,0);
         g.setColor(Color.BLUE);
         g.setColor(color);
